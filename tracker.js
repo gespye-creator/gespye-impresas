@@ -15,17 +15,14 @@
     }).catch(() => {});
   }
 
-  // 1. Eventos al cargar la página (Vistas, Sesiones y Nuevos Visitantes)
-  let isFirst = false, isSession = false;
+  // 1. Eventos al entrar (Unificado en Visitas + Nuevos Visitantes)
+  let isFirst = false;
   try {
     isFirst = !localStorage.getItem("gspy_first_" + host);
-    isSession = !sessionStorage.getItem("gspy_sess_" + host);
     localStorage.setItem("gspy_first_" + host, "1");
-    sessionStorage.setItem("gspy_sess_" + host, "1");
   } catch (e) {}
 
-  const events = ["page_view"];
-  if (isSession) events.push("session_start");
+  const events = ["session_start"];
   if (isFirst) events.push("first_visit");
   enviarEventos(events);
 
