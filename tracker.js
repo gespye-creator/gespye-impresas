@@ -40,10 +40,18 @@
     }
   });
 
-  // 3. Detectar Artículos Compartidos
+  // 3. Detectar Artículos Compartidos (Clic en botones o enlaces)
   document.addEventListener("click", function(e) {
     const btnShare = e.target.closest(".btn-compartir, [data-share]");
     if (btnShare) {
+      enviarEventos(["share"]);
+    }
+  });
+
+  // 4. Detectar cuando copian el enlace o cita dentro de la página
+  document.addEventListener("copy", function() {
+    const textoCopiado = window.getSelection().toString();
+    if (textoCopiado.includes("gespye.mx") || textoCopiado.length > 60) {
       enviarEventos(["share"]);
     }
   });
